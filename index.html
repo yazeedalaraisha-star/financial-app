@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المرافق المالي الأسطوري</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- صندوق الإشعارات المحلي السريع -->
+    <div id="smartToast" class="smart-toast"></div>
+
+    <div class="app-container">
+
+        <!-- لوحة التحكم والملف الشخصي والعملة النشطة -->
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h2>👤 الملف الشخصي والرفيق</h2>
+                <div class="currency-sandbox">
+                    <label style="display:inline; margin-left:5px;">العملة:</label>
+                    <select id="currencySelector" onchange="handleCurrencyChange()" style="width:auto; margin:0; padding:5px;">
+                        <option value="JOD">🇯🇴 JOD (دينار)</option>
+                        <option value="USD">🇺🇸 USD (دولار)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="grid">
+                <!-- النقر 5 مرات هنا يفتح كونسول الشفرات السرية -->
+                <div onclick="handleSecretClick()" style="cursor: pointer; user-select: none; background: rgba(255,255,255,0.05); padding: 8px; border-radius: 6px; text-center: center;">
+                    المستوى: <span id="petLevel" class="highlight-gold">1</span> 👑
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 8px; border-radius: 6px; text-center: center;">
+                    الخبرة (XP): <span id="petXP">0</span>
+                </div>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <label>تنبؤ السيولة الذكي:</label>
+                <div id="forecastStatus" style="margin-top: 5px;">مستقر وآمن 🛡️</div>
+            </div>
+
+            <!-- ذكاء الآلة لتحليل السلوك الاستهلاكي -->
+            <div id="aiAdvisorBox" class="ai-advisor-box hidden">
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <span>🤖</span>
+                    <strong>مستشار النمط الاستهلاكي:</strong>
+                </div>
+                <p id="aiAdvisorText" style="margin: 5px 0 0 0; font-size: 11px; color: #93c5fd;"></p>
+            </div>
+        </div>
+
+        <!-- محرك الرسوم البيانية الدائرية المتجهة Pure SVG -->
+        <div class="card text-center">
+            <h2>📊 التوزيع البصري الفوري للاستهلاك</h2>
+            <div class="chart-wrapper">
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path id="chartExpenseStroke" class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+                <div class="chart-percentage-text">
+                    <span id="chartPercentageValue">0</span>%
+                    <div style="font-size:10px; color:#aaa;">الإنفاق الكلي</div>
+                </div>
+            </div>
+            <div style="display:flex; justify-content:center; gap:15px; font-size:11px; margin-top:8px;">
+                <span style="color:#3b82f6;">🔵 السيولة المتاحة</span>
+                <span style="color:#ef4444;">🔴 المصاريف</span>
+            </div>
+        </div>
+
+        <!-- عجلة الحظ التوفيرية لأيام الإنفاق الصِفري -->
+        <div class="card" id="zeroExpenseCard" style="display: none;">
+            <h2>🎡 عجلة الحظ للاستدامة المادية</h2>
+            <p style="font-size:11px; color:#aaa;">تُفتح حصرياً في الأيام الملتزمة بالكامل بدون إنفاق مصاريف.</p>[cite: 1]
+            <div class="wheel-container" id="wheelContainer">
+                <div class="wheel-graphic" id="wheelGraphic">🎁</div>
+            </div>
+            <button id="spinWheelBtn" class="btn btn-success" onclick="spinBonusWheel()">🎰 لف العجلة وكسب الجائزة</button>[cite: 1]
+        </div>
+
+        <!-- إدارة وضخ العمليات المالية التراكمية -->
+        <div class="card">
+            <h3>💰 سجل وضخ العمليات المالية الجديدة</h3>
+            <div class="grid">
+                <div>
+                    <label>نوع العملية:</label>
+                    <select id="txType">
+                        <option value="income">دخل إضافي (+)</option>
+                        <option value="expense">مصروف جديد (-)</option>
+                    </select>
+                </div>
+                <div>
+                    <label>تصنيف المصروف:</label>
+                    <select id="txCategory">
+                        <option value="general">عام / أساسيات</option>
+                        <option value="entertainment">ترفيه ومطاعم 🍔</option>
+                        <option value="bills">فواتير والتزامات 🧾</option>
+                    </select>
+                </div>
+            </div>
+            <input type="number" id="txAmount" placeholder="أدخل المبلغ...">
+            <button class="btn" onclick="addTransaction()">➕ قيد وضخ العملية للمحفظة</button>
+        </div>
+
+        <!-- لوحة الأوسمة والإنجازات المقفلة والمشعة -->
+        <div class="card">
+            <h2>🏆 لوحة الأوسمة والإنجازات المقفلة</h2>
+            <div class="achievements-grid">
+                <div id="badge_shield" class="badge-item locked">
+                    <div class="badge-icon">🛡️</div>
+                    <div class="badge-title">الدرع الحديدي</div>
+                    <div class="badge-desc">ميزانية آمنة تحت 65%</div>
+                </div>
+                <div id="badge_millionaire" class="badge-item locked">
+                    <div class="badge-icon">👑</div>
+                    <div class="badge-title">الملك الاقتصادي</div>
+                    <div class="badge-desc">بلوغ مستوى الرفيق 3</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الخلاصة المالية المحسوبة بالعملة النشطة -->
+        <div class="card">
+            <h3>📊 الخلاصة المالية الشاملة (<span class="currency-label">JOD</span>)</h3>
+            <div class="stat-row"><span>إجمالي الدخول المغذاة:</span> <span id="totalIncome">0.00</span></div>
+            <div class="stat-row"><span>إجمالي الإنفاق والمصاريف:</span> <span id="totalExpenses" style="color:var(--danger);">0.00</span></div>
+            <div class="stat-row" style="font-weight:bold; border-top:1px dashed #475569; padding-top:8px; margin-top:8px;">
+                <span>السيولة الصافية المتبقية:</span> <span id="remainingBudget" class="highlight-green">0.00</span>
+            </div>
+        </div>
+
+        <!-- نقل التقدم والنسخ الاحتياطي الذكي المشفر -->
+        <div class="card">
+            <h2>🔒 نقل التقدم والنسخ الاحتياطي (JSON)</h2>[cite: 1]
+            <button class="btn" onclick="exportBackupData()" style="margin-bottom: 10px;">📥 توليد كود النسخ الاحتياطي المشفر</button>[cite: 1]
+            <textarea id="backupArea" rows="2" placeholder="سيظهر كود نقل التقدم هنا..."></textarea>[cite: 1]
+            <button class="btn btn-success" style="margin-top:5px;" onclick="importBackupData()">📤 استيراد الكود ومزامنة الهاتف</button>[cite: 1]
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
